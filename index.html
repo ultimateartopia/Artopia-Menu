@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -30,10 +31,26 @@
 <body>
 
   <iframe
-    src="https://script.google.com/macros/s/AKfycbw4YEDf3dARCCP4CSziAcvufRhZ7XKbuU8FiFXzS7f_4VfTMJh7HY_ZiZObIaTJxA5RcQ/exec"
+    id="artopiaMenu"
     title="Sunday Artopia Live Menu"
     allow="fullscreen">
   </iframe>
+
+  <script>
+    const SCRIPT_URL =
+      "https://script.google.com/macros/s/AKfycbw4YEDf3dARCCP4CSziAcvufRhZ7XKbuU8FiFXzS7f_4VfTMJh7HY_ZiZObIaTJxA5RcQ/exec";
+
+    const params = new URLSearchParams(window.location.search);
+    const category = params.get("category");
+
+    let menuUrl = SCRIPT_URL;
+
+    if (category) {
+      menuUrl += "?category=" + encodeURIComponent(category);
+    }
+
+    document.getElementById("artopiaMenu").src = menuUrl;
+  </script>
 
 </body>
 </html>
